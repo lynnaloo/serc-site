@@ -2,6 +2,15 @@
 // ("From the blog") and the /blog index always feature the latest one.
 export const posts = [
   {
+    slug: 'winter-arrivals-native-virginia-salamanders',
+    title: 'Winter arrivals: native Virginia salamanders and an El Niño winter',
+    date: 'December 14, 2026',
+    excerpt: 'Two red-spotted newts, a marbled salamander, and an eastern red-backed salamander are wintering with us. How to tell them apart, what an El Niño winter means for amphibians, and what to do if you find one out in the cold.',
+    image: '/images/marbled-salamander-wide.jpg',
+    imageAlt: 'A marbled salamander resting on a gloved hand',
+    tags: ['salamanders', 'amphibians', 'winter care'],
+  },
+  {
     slug: 'winter-in-rehab-why-some-turtles-stay-until-spring',
     title: 'Winter in rehab: why some turtles stay with us until spring',
     date: 'November 9, 2026',

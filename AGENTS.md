@@ -32,6 +32,7 @@ Nav: Home · About ▾ (About us, Our rehabilitators, Events, Volunteer) · Our 
 - **Photos must not carry location metadata.** Run `npm run images` after adding photos. It resizes anything in `public/images` wider than 2000px, recompresses files over 400 KB in place, and strips EXIF/GPS metadata from any photo that has it (`scripts/optimize-images.mjs`, uses sharp). Images are cached for 30 days, so renaming a replaced image is safer than overwriting it.
 - **Lowercase image and file names.**
 - **No affiliate or commercial links** outside Donate, Merch, and the noindexed rehabber page. The Chewy storefront link there pays a commission, so it carries `rel="sponsored"` and a disclosure.
+- **Amphibians are always handled with gloves** (salamanders, newts, frogs, toads). Never write copy that suggests bare-hand handling, even with wet hands.
 - SERC accepts **venomous snakes**; do not add copy saying otherwise.
 - Titles get ` | SERC` appended unless they already contain "SERC". Pass `noindex={true}` for pages that should stay out of search; also add them to the sitemap `filter` in `astro.config.mjs`.
 

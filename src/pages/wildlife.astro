@@ -33,12 +33,45 @@ const species = [
     profileLabel: 'View species profile',
   },
   {
-    name: 'Native Reptiles & Amphibians',
+    name: 'Salamanders & Newts',
+    scientific: 'Order Caudata',
+    status: 'Rehabilitation Services',
+    description: 'We rehabilitate native salamanders, including Virginia\'s red-spotted newts. These small amphibians breathe partly or entirely through their moist skin, which makes them sensitive to cold snaps, flooding, and anything on the hands that touch them. If you find a salamander that is injured, cold, or stranded in the open, keep it cool and damp and contact us.',
+    image: '/images/marbled-salamander-wide.jpg',
+    imageAlt: 'A marbled salamander in rehabilitation, resting on a gloved hand',
+    imageW: 1536, imageH: 1152,
+    profileUrl: '/blog/winter-arrivals-native-virginia-salamanders',
+    profileLabel: 'Meet our salamander patients',
+    links: [
+      { url: '/species/red-spotted-newt', label: 'Red-spotted newt profile' },
+      { url: '/species/marbled-salamander', label: 'Marbled salamander profile' },
+      { url: '/species/eastern-red-backed-salamander', label: 'Eastern red-backed salamander profile' },
+    ],
+  },
+  {
+    name: 'Frogs & Toads',
+    scientific: 'Order Anura',
+    status: 'Rehabilitation Services',
+    description: 'We rehabilitate native Virginia frogs and toads, from treefrogs found injured around homes and gardens to toads hurt by pets, mowers, and cars. Like salamanders, they absorb water and whatever else touches them through their skin, so we always handle them with gloves. If you find an injured frog or toad, place it in a ventilated container with a damp paper towel, keep it cool and quiet, and contact us.',
+    image: '/images/tree-frog.jpg',
+    imageAlt: 'A green treefrog in rehabilitation, clinging to a branch',
+    imageW: 968, imageH: 812,
+    profileUrl: '/species',
+    profileLabel: 'Browse Virginia frogs and toads',
+    links: [
+      { url: '/species/green-treefrog', label: 'Green treefrog profile' },
+      { url: '/species/eastern-american-toad', label: 'Eastern American toad profile' },
+      { url: '/species/southern-leopard-frog', label: 'Southern leopard frog profile' },
+    ],
+  },
+  {
+    name: 'Snakes, Lizards & Other Native Species',
     scientific: 'Various species',
     status: 'Rehabilitation Services',
-    description: 'SERC provides rehabilitation services for a range of native Virginia reptiles and amphibians, including snakes, lizards, frogs, and salamanders. If you have found an injured or displaced native reptile or amphibian, please contact us.',
-    image: '/images/tree-frog.jpg',
-    imageW: 968, imageH: 812,
+    description: 'SERC also provides rehabilitation services for native Virginia snakes, lizards, and other turtles. If you have found an injured or displaced native reptile or amphibian, please contact us.',
+    image: '/images/juv-rat-snake.jpeg',
+    imageAlt: 'A juvenile eastern ratsnake in rehabilitation, coiled on a white towel with its head raised',
+    imageW: 768, imageH: 1024,
     profileUrl: '/species',
     profileLabel: 'Browse the field guide',
   },
@@ -47,7 +80,7 @@ const species = [
 
 <Layout
   title="Reptiles & Amphibians We Rehabilitate in Virginia | SERC Patients"
-  description="Meet the native reptile and amphibian species SERC rehabilitates and protects in Virginia — including the diamondback terrapin, Eastern box turtle, and common snapping turtle."
+  description="Meet the native reptile and amphibian species SERC rehabilitates and protects in Virginia, including diamondback terrapins, eastern box turtles, common snapping turtles, salamanders, newts, frogs, and toads."
   image="/images/box-turtle-grass.jpg"
 >
 
@@ -55,7 +88,7 @@ const species = [
   <section style="padding: 5rem var(--site-gutter) 3rem; max-width: var(--site-max); margin: 0 auto;">
     <h1 style="margin-bottom: 1rem;">Our patients</h1>
     <p style="max-width: 600px; color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.8;">
-      These are the species we care for — injured, orphaned, and displaced native reptiles and
+      These are the species we care for: injured, orphaned, and displaced native reptiles and
       amphibians brought into SERC for rehabilitation. Our goal for every patient is to return
       them to the wild. Some species also receive focused conservation attention due to their
       status in Virginia.
@@ -68,7 +101,7 @@ const species = [
       <div style={`overflow: hidden; ${i % 2 === 1 ? 'direction: ltr;' : ''}`}>
         <img
           src={s.image}
-          alt={s.name}
+          alt={s.imageAlt || s.name}
           width={s.imageW}
           height={s.imageH}
           loading="lazy"
@@ -81,6 +114,9 @@ const species = [
         <p style="font-style: italic; color: var(--color-text-faint); font-size: 14px; margin-bottom: 1.25rem;">{s.scientific}</p>
         <p style="color: var(--color-text-muted); font-size: 15px; line-height: 1.8;">{s.description}</p>
         <a href={s.profileUrl} style="display: inline-block; margin-top: 1.5rem; font-size: 13px; color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 4px;">{s.profileLabel} →</a>
+        {s.links && s.links.map((l) => (
+          <a href={l.url} style="display: inline-block; margin-top: 0.6rem; font-size: 13px; color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 4px;">{l.label} →</a>
+        ))}
       </div>
     </section>
   ))}
